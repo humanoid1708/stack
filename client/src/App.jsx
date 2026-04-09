@@ -134,143 +134,162 @@ function App() {
       <header className="header">
         <div>
           <h1>Flight Booking Management</h1>
-          <p className="muted">MERN CRUD (Create, Read, Update, Delete) by Phone Number</p>
+          <p className="muted"></p>
         </div>
-        <button className="btn" onClick={() => refresh().catch((e) => setStatus({ type: "error", message: e.message }))}>
-          Refresh Table
-        </button>
+        <div className="headerActions">
+          <button className="btn secondary" type="button" onClick={() => { setForm(emptyForm); setSearchPhone(""); setStatus({ type: "idle", message: "" }); }}>
+            Clear Page
+          </button>
+          <button className="btn" onClick={() => refresh().catch((e) => setStatus({ type: "error", message: e.message }))}>
+            Refresh Table
+          </button>
+        </div>
       </header>
 
-      <section className="card">
-        <div className="toolbar">
-          <div className="search">
-            <label>
-              Search by Phone Number
-              <input value={searchPhone} onChange={(e) => setSearchPhone(e.target.value)} placeholder="e.g. 9876543210" />
-            </label>
-            <button className="btn" type="button" onClick={onSearch}>
-              Load Record
-            </button>
+      <main className="layout">
+        <section className="card panel">
+          <div className="panelHeader">
+            <div>
+              <h2>Manage Booking</h2>
+              <p className="muted">Insert a new record or load by phone to update/delete.</p>
+            </div>
           </div>
-          <div className="actions">
-            <button className="btn secondary" type="button" onClick={() => setForm(emptyForm)}>
-              Clear Form
-            </button>
-            <button className="btn warning" type="button" onClick={() => onDelete(form.phoneNumber)}>
-              Delete (by Phone)
-            </button>
-            <button className="btn" type="button" onClick={onUpdate}>
-              Update (by Phone)
-            </button>
+
+          <div className="section">
+            <div className="sectionTitle">Search</div>
+            <div className="searchRow">
+              <label className="grow">
+                Phone Number
+                <input value={searchPhone} onChange={(e) => setSearchPhone(e.target.value)} placeholder="e.g. 9876543210" />
+              </label>
+              <button className="btn" type="button" onClick={onSearch}>
+                Load
+              </button>
+            </div>
           </div>
-        </div>
 
-        <form className="form" onSubmit={onCreate}>
-          <label>
-            Passenger name
-            <input value={form.passengerName} onChange={(e) => updateField("passengerName", e.target.value)} required />
-          </label>
-          <label>
-            From
-            <input value={form.from} onChange={(e) => updateField("from", e.target.value)} required />
-          </label>
-          <label>
-            To
-            <input value={form.to} onChange={(e) => updateField("to", e.target.value)} required />
-          </label>
-          <label>
-            Date
-            <input type="date" value={form.date} onChange={(e) => updateField("date", e.target.value)} required />
-          </label>
-          <label>
-            Departure date
-            <input
-              type="date"
-              value={form.departureDate}
-              onChange={(e) => updateField("departureDate", e.target.value)}
-              required
-            />
-          </label>
-          <label>
-            Arrival date
-            <input type="date" value={form.arrivalDate} onChange={(e) => updateField("arrivalDate", e.target.value)} required />
-          </label>
-          <label>
-            Phone number (unique key)
-            <input value={form.phoneNumber} onChange={(e) => updateField("phoneNumber", e.target.value)} required />
-          </label>
-          <label>
-            Email ID
-            <input type="email" value={form.emailId} onChange={(e) => updateField("emailId", e.target.value)} required />
-          </label>
+          <div className="section">
+            <div className="sectionTitle">Passenger Details</div>
+            <form className="form" onSubmit={onCreate}>
+              <label className="col2">
+                Passenger name
+                <input value={form.passengerName} onChange={(e) => updateField("passengerName", e.target.value)} required />
+              </label>
+              <label>
+                From
+                <input value={form.from} onChange={(e) => updateField("from", e.target.value)} required />
+              </label>
+              <label>
+                To
+                <input value={form.to} onChange={(e) => updateField("to", e.target.value)} required />
+              </label>
+              <label>
+                Date
+                <input type="date" value={form.date} onChange={(e) => updateField("date", e.target.value)} required />
+              </label>
+              <label>
+                Departure date
+                <input type="date" value={form.departureDate} onChange={(e) => updateField("departureDate", e.target.value)} required />
+              </label>
+              <label>
+                Arrival date
+                <input type="date" value={form.arrivalDate} onChange={(e) => updateField("arrivalDate", e.target.value)} required />
+              </label>
+              <label className="col2">
+                Phone number (unique key)
+                <input value={form.phoneNumber} onChange={(e) => updateField("phoneNumber", e.target.value)} required />
+              </label>
+              <label className="col2">
+                Email ID
+                <input type="email" value={form.emailId} onChange={(e) => updateField("emailId", e.target.value)} required />
+              </label>
 
-          <div className="formFooter">
-            <button className="btn" type="submit">
-              Insert Passenger Details
-            </button>
-            {status.message ? (
-              <div className={status.type === "error" ? "status error" : "status ok"}>{status.message}</div>
-            ) : (
-              <div className="status muted">Tip: phone number is the unique identifier for Update/Delete.</div>
-            )}
+              <div className="divider" />
+
+              <div className="formFooter">
+                <div className="btnRow">
+                  <button className="btn" type="submit">
+                    Insert
+                  </button>
+                  <button className="btn secondary" type="button" onClick={onUpdate}>
+                    Update
+                  </button>
+                  <button className="btn warning" type="button" onClick={() => onDelete(form.phoneNumber)}>
+                    Delete
+                  </button>
+                </div>
+                {status.message ? (
+                  <div className={status.type === "error" ? "status error" : "status ok"}>{status.message}</div>
+                ) : (
+                  <div className="status muted">Phone number is used for Update/Delete.</div>
+                )}
+              </div>
+            </form>
           </div>
-        </form>
-      </section>
+        </section>
 
-      <section className="card">
-        <h2>Flight Booking Details</h2>
-        <div className="tableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Passenger</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Date</th>
-                <th>Departure</th>
-                <th>Arrival</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {sortedRows.length === 0 ? (
+        <section className="card panel">
+          <div className="panelHeader">
+            <div>
+              <h2>Flight Booking Details</h2>
+              <p className="muted">All records (latest updated first).</p>
+            </div>
+            <div className="pill">{sortedRows.length} records</div>
+          </div>
+
+          <div className="tableWrap">
+            <table>
+              <thead>
                 <tr>
-                  <td colSpan={9} className="muted">
-                    No records yet.
-                  </td>
+                  <th>Passenger</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Date</th>
+                  <th>Departure</th>
+                  <th>Arrival</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th></th>
                 </tr>
-              ) : (
-                sortedRows.map((r) => (
-                  <tr key={r._id}>
-                    <td>{r.passengerName}</td>
-                    <td>{r.from}</td>
-                    <td>{r.to}</td>
-                    <td>{toInputDateValue(r.date)}</td>
-                    <td>{toInputDateValue(r.departureDate)}</td>
-                    <td>{toInputDateValue(r.arrivalDate)}</td>
-                    <td>{r.phoneNumber}</td>
-                    <td>{r.emailId}</td>
-                    <td className="rowActions">
-                      <button
-                        className="link"
-                        type="button"
-                        onClick={() => {
-                          setSearchPhone(r.phoneNumber);
-                          onDelete(r.phoneNumber);
-                        }}
-                      >
-                        Delete
-                      </button>
+              </thead>
+              <tbody>
+                {sortedRows.length === 0 ? (
+                  <tr>
+                    <td colSpan={9} className="muted">
+                      No records yet.
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+                ) : (
+                  sortedRows.map((r) => (
+                    <tr key={r._id}>
+                      <td>{r.passengerName}</td>
+                      <td>{r.from}</td>
+                      <td>{r.to}</td>
+                      <td>{toInputDateValue(r.date)}</td>
+                      <td>{toInputDateValue(r.departureDate)}</td>
+                      <td>{toInputDateValue(r.arrivalDate)}</td>
+                      <td>{r.phoneNumber}</td>
+                      <td>{r.emailId}</td>
+                      <td className="rowActions">
+                        <button
+                          className="link"
+                          type="button"
+                          onClick={() => {
+                            setSearchPhone(r.phoneNumber);
+                            onDelete(r.phoneNumber);
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
